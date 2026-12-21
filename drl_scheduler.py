@@ -152,6 +152,20 @@ def cmd_train(seed: int, config_path: str = "config.yaml") -> str:
             done += k
             v = _validate_rl(policy, val, baselines, cfg)
             history.append({"update": done, **chunk[-1], **v})
+            # OPTIONAL TensorBoard curves (no-op unless cfg.tensorboard is on).
+            trainer.log_scalars(
+                done,
+                {
+                    "mk/HEFT": v["mk_ratio_vs_heft"],
+                    "en/HEFT": v["energy_ratio_vs_heft"],
+                    "rl_bal": v["rl_balance"],
+                    "entropy": chunk[-1]["entropy"],
+                    "policy_loss": chunk[-1]["policy_loss"],
+                    "value_loss": chunk[-1]["value_loss"],
+                    "mean_reward": chunk[-1]["mean_reward"],
+                    "entropy_coef": chunk[-1]["entropy_coef"],
+                },
+            )
             # Write the Pareto curve INCREMENTALLY each interval: live half-budget reads,
             # crash-resilient, and overwrites any stale file at the first eval point.
             pd.DataFrame(history).to_csv(hist_path, index=False)
@@ -172,6 +186,7 @@ def cmd_train(seed: int, config_path: str = "config.yaml") -> str:
         history = trainer.train(env, n_updates=cfg.total_updates)
         trainer.save_checkpoint(ckpt)
         pd.DataFrame(history).to_csv(hist_path, index=False)
+    trainer.close()  # flush/close the TB writer if one was opened
     return ckpt
 
 

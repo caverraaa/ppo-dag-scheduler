@@ -24,6 +24,36 @@ class PPOTrainer:
         self.config = config
         self.optimizer = Adam(policy.parameters(), lr=config.lr)
         self._global_update = 0  # persists across chunked train() calls (for entropy annealing)
+        # OPTIONAL TensorBoard writer (created lazily on first use when the flag is on).
+        self._tb: object | None = None
+        self._tb_disabled = not getattr(config, "tensorboard", False)
+
+    def log_scalars(self, step: int, scalars: dict[str, float]) -> None:
+        """Write scalars to TensorBoard if enabled; a no-op otherwise (gated by config).
+
+        The writer is created lazily under ``runs/seed{seed}``. If the optional
+        ``tensorboard`` package is missing, logging silently disables itself so a
+        flag-on run never crashes for want of a soft dependency.
+        """
+        if self._tb_disabled:
+            return
+        if self._tb is None:
+            try:
+                from torch.utils.tensorboard import SummaryWriter
+            except ImportError:
+                print("tensorboard not installed; TB logging disabled.", flush=True)
+                self._tb_disabled = True
+                return
+            self._tb = SummaryWriter(log_dir=os.path.join("runs", f"seed{self.config.seed}"))
+        for tag, value in scalars.items():
+            self._tb.add_scalar(tag, float(value), step)  # type: ignore[attr-defined]
+
+    def close(self) -> None:
+        """Flush and close the TensorBoard writer if one was opened."""
+        if self._tb is not None:
+            self._tb.flush()  # type: ignore[attr-defined]
+            self._tb.close()  # type: ignore[attr-defined]
+            self._tb = None
 
     def current_entropy_coef(self) -> float:
         """Linearly anneal entropy_coef -> entropy_coef_final over total_updates.

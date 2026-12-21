@@ -38,6 +38,9 @@ class Config:
     eval_interval: int = 0  # 0 => no periodic validation
     n_val_dags: int = 5
     val_seed_base: int = 50000
+    # Optional TensorBoard logging of training curves (TZ §10). Off => no writer,
+    # no behaviour change, and no hard dependency on the `tensorboard` package.
+    tensorboard: bool = False
 
 
 def load_config(path: str = "config.yaml") -> Config:
@@ -74,4 +77,5 @@ def load_config(path: str = "config.yaml") -> Config:
         eval_interval=int(raw.get("eval_interval", 0)),
         n_val_dags=int(raw.get("n_val_dags", 5)),
         val_seed_base=int(raw.get("val_seed_base", 50000)),
+        tensorboard=bool(raw.get("tensorboard", False)),
     )

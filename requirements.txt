@@ -9,3 +9,11 @@ scipy>=1.11
 #   pip install torch --index-url https://download.pytorch.org/whl/cpu)
 torch>=2.2
 torch_geometric>=2.5
+# Streamlit dashboard (app/streamlit_app.py): presentation layer only
+pandas>=2.0
+streamlit>=1.30
+altair>=5.0
+matplotlib>=3.7          # DAG + Gantt rendering on the "Граф та розклад" tab
+# Optional: enables `tensorboard: true` training curves + the dashboard launcher.
+# Not required at train time when the flag is off.
+# tensorboard>=2.13

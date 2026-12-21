@@ -30,6 +30,10 @@ max_grad_norm: 0.5
 gnn_hidden: 64
 gnn_layers: 2
 
+# Optional TensorBoard curves (§10). true => log per-eval scalars to runs/seed{seed}.
+# Requires `pip install tensorboard`. Off by default: no writer, no behaviour change.
+tensorboard: false
+
 # WfCommons parser modeling constants (M5). Disclosed in thesis.
 wfcommons:
   default_mem: 4.0          # mem_required when execution.memoryInBytes is absent

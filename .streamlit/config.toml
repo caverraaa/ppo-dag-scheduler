@@ -1,0 +1,6 @@
+[client]
+# Hide developer-only controls (Deploy button) from the dashboard.
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
