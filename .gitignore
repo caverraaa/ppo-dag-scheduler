@@ -1,9 +1,13 @@
 .venv/
 __pycache__/
 *.pyc
-models/
-results/
 .pytest_cache/
 .ruff_cache/
 *.egg-info/
 logs/
+runs/
+
+# Thesis paperwork (kept locally, not part of the software)
+works/
+docs/thesis/
+
