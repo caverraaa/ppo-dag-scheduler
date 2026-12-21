@@ -1,4 +1,4 @@
-"""SmartDAG Scheduler CLI: train one RL model or run the evaluation grid (TZ §7, §12)."""
+"""ppo-dag-scheduler CLI: train one RL model or run the evaluation grid (TZ §7, §12)."""
 
 import argparse
 import dataclasses
@@ -208,7 +208,7 @@ def main(argv: list[str] | None = None) -> None:
     _threads = os.environ.get("TORCH_NUM_THREADS")
     if _threads:
         torch.set_num_threads(int(_threads))
-    parser = argparse.ArgumentParser(description="SmartDAG Scheduler train/eval CLI.")
+    parser = argparse.ArgumentParser(description="ppo-dag-scheduler train/eval CLI.")
     parser.add_argument("--config", default="config.yaml")
     sub = parser.add_subparsers(dest="command", required=True)
     p_train = sub.add_parser("train", help="train one RL model")

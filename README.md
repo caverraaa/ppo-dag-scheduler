@@ -1,12 +1,13 @@
-# SmartDAG Scheduler
+# ppo-dag-scheduler
 
 **Multi-criteria task scheduling for heterogeneous computing systems with deep reinforcement learning.**
 
 A two-head PPO agent with a GraphSAGE graph encoder learns to map the tasks of a DAG
 onto a heterogeneous cluster (CPU / GPU / FPGA / TPU), balancing **makespan**, **energy**
-and **load balance** at the same time. It is benchmarked against classical list-scheduling
-heuristics (HEFT, CPOP, Min-Min) and a weighted greedy baseline on identical instances, with
-paired statistical tests.
+and **load balance** at the same time. Its step reward telescopes exactly into the
+evaluation objective, so the agent optimizes precisely what it is judged on. It is benchmarked
+against classical list-scheduling heuristics (HEFT, CPOP, Min-Min) and a weighted greedy
+baseline on identical instances, with paired statistical tests.
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C?logo=pytorch&logoColor=white)
@@ -17,6 +18,8 @@ paired statistical tests.
 > Master's thesis project, Donbas State Engineering Academy (DSEA), 2026:
 > *“Research of methods, models and information technologies for developing an optimizing task
 > scheduler for heterogeneous computing systems using reinforcement learning”.*
+>
+> In the thesis and the publication the software is called **SmartDAG Scheduler**.
 
 ---
 
@@ -159,8 +162,8 @@ scheduler loop and environment, so the comparison is fair by construction.
 Requires Python 3.10+.
 
 ```bash
-git clone https://github.com/caverraaa/SmartDAG_Scheduler.git
-cd SmartDAG_Scheduler
+git clone https://github.com/caverraaa/ppo-dag-scheduler.git
+cd ppo-dag-scheduler
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt     # CPU-only torch: pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -e .

@@ -1,4 +1,4 @@
-# SmartDAG Scheduler — Architecture & Technical Reference
+# ppo-dag-scheduler — Architecture & Technical Reference
 
 > A reinforcement-learning scheduler for heterogeneous compute clusters, evaluated
 > against classical list-scheduling heuristics on a multi-criteria objective

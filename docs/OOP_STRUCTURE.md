@@ -1,4 +1,4 @@
-# SmartDAG Scheduler — Object-Oriented Structure & Design Patterns
+# ppo-dag-scheduler — Object-Oriented Structure & Design Patterns
 
 > **Scope.** This report covers the object-oriented design of the repository:
 > every class, what it is responsible for, how classes collaborate, which GoF
