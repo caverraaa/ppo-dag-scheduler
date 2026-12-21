@@ -353,11 +353,17 @@ Donbas State Engineering Academy, Ukraine.
 Supervisor: **Svitlana Malyhina**, PhD (Engineering), Associate Professor.
 
 The results were presented at the 10th International Scientific and Practical Conference
-(Brussels, Belgium, December 6–8, 2026):
+(Brussels, Belgium, December 6–8, 2026) and published as a conference abstract:
 
-> S. V. Malyhina, O. M. Khyzhniak. *Research and analysis of methods of optimizing task
-> scheduling for heterogeneous computing systems based on reinforcement learning* (conference
-> abstract, in Ukrainian). Scientific Collection “InterConf”, No. 320, 2026, pp. 392–394.
+> Малигіна С. В., Хижняк О. М. Дослідження та аналіз методів оптимізуючого планування задач
+> для гетерогенних обчислювальних систем на основі навчання з підкріпленням.
+> *Scientific Collection “InterConf”*, No. 320: Proceedings of the 10th International Scientific
+> and Practical Conference (Brussels, Belgium, December 6–8, 2026). Published December 6, 2026.
+> Pp. 392–394. ISBN 978-2-8037-1533-6.
 > DOI of the issue: [10.51582/interconf.2026.320](https://doi.org/10.51582/interconf.2026.320)
+>
+> English: S. V. Malyhina, O. M. Khyzhniak. *Research and analysis of methods of optimizing
+> task scheduling for heterogeneous computing systems based on reinforcement learning*
+> (in Ukrainian).
 
 © 2026 Oleh Khyzhniak. All rights reserved.
